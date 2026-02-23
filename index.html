@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wordle Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="top-bar">
+  <h1>WORDLE <span>PRO</span></h1>
+  <div class="actions">
+    <button id="statsBtn">Stats</button>
+    <button id="resetBtn">New</button>
+  </div>
+</header>
+
+<main class="game-container">
+  <div id="grid" class="grid"></div>
+</main>
+
+<section class="keyboard" id="keyboard"></section>
+
+
+<div class="modal hidden" id="statsModal">
+  <div class="modal-content">
+    <h2>Statistics</h2>
+    <p id="gamesPlayed">Games Played: 0</p>
+    <p id="gamesWon">Games Won: 0</p>
+    <p id="winRate">Win Rate: 0%</p>
+    <button class="close-btn" onclick="closeStats()" aria-label="Close">
+  Close
+</button>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

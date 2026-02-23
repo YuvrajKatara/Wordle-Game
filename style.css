@@ -1,0 +1,188 @@
+:root {
+  --bg: #0f172a;
+  --panel: #020617;
+  --tile: #1e293b;
+  --border: #334155;
+  --text: #e5e7eb;
+
+  --correct: #16a34a;
+  --present: #ca8a04;
+  --absent: #475569;
+
+  --accent: #38bdf8;
+}
+
+* {
+  box-sizing: border-box;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top-bar {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.top-bar h1 span {
+  color: var(--accent);
+}
+
+.actions button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.game-container {
+  margin-top: 10px;
+}
+
+.grid {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 8px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+}
+
+.tile {
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--border);
+  background: var(--tile);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+.tile.correct {
+  background: var(--correct);
+  border-color: var(--correct);
+}
+
+.tile.present {
+  background: var(--present);
+  border-color: var(--present);
+}
+
+.tile.absent {
+  background: var(--absent);
+  border-color: var(--absent);
+}
+
+.keyboard {
+  margin: 20px 0;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  max-width: 500px;
+}
+
+.key {
+  padding: 12px;
+  background: var(--tile);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  text-align: center;
+  font-weight: 600;
+  user-select: none;
+}
+
+.key.correct { background: var(--correct); }
+.key.present { background: var(--present); }
+.key.absent { background: var(--absent); }
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: var(--panel);
+  padding: 20px;
+  border-radius: 8px;
+  width: 280px;
+  text-align: center;
+}
+
+.hidden {
+  display: none;
+}
+
+
+/* Stats & New buttons */
+.actions button {
+  position: relative;
+  transition: 
+    transform 0.25s cubic-bezier(.22,.61,.36,1),
+    box-shadow 0.25s cubic-bezier(.22,.61,.36,1),
+    background 0.25s;
+}
+
+.actions button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(56,189,248,0.25);
+}
+
+.actions button:active {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+}
+
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.7;
+
+  transition:
+    transform 0.3s cubic-bezier(.22,.61,.36,1),
+    opacity 0.3s,
+    color 0.3s;
+}
+
+.close-btn:hover {
+  opacity: 1;
+  color: var(--accent);
+  transform: rotate(90deg) scale(1.1);
+}
+
+.close-btn:active {
+  transform: rotate(90deg) scale(0.9);
+}
+
+/* Ensure modal content positions correctly */
+.modal-content {
+  position: relative;
+}
